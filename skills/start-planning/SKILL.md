@@ -104,7 +104,25 @@ Done when every section is filled, every scenario ID appears in What changes and
 
 ## 8. Approve
 
-Build nothing yet. Reply with the plan path, the number of open calls and the number of tickets; the brief holds the rest. Then ask "Approve this plan?":
+Build nothing yet. Every time you ask for plan approval, including after resolving review comments, show the current plan in this format:
+
+```markdown
+# Plan
+<80/20 summary of what will be true when the plan ships>
+
+<Link to plan.yaml and brief.md · ticket count · open call count>
+
+## 👉 Tickets
+- <ticket ID> · <where>: <80/20 description of what this ticket delivers>
+
+## ❓ Decide
+- <open question with the proposed default>
+
+## ⚠️ Watch
+- <real risk and what limits it>
+```
+
+List every ticket in build order, with one bullet each. Use a short product area, repository or role for `where`; describe the outcome and the constraint that matters. Omit Decide and Watch when their lists are empty. This format applies whether or not `i-have-adhd` is installed. Then ask "Approve this plan?":
 
 - **Approve**: with [the review's](references/brief.md#review) grep empty, run `<engine> plan approve <plan.yaml>` and fix whatever it refuses. With marks left, resolve them first and ask again.
 - **I left comments**: resolve the marks per the review, reply with its line per mark, and ask again.
