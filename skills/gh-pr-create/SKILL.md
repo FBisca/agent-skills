@@ -1,6 +1,6 @@
 ---
 name: gh-pr-create
-description: Creates GitHub Pull Requests safely using `gh` CLI. Use when user wants to create a PR, open a pull request, submit for review, or push and open PR. Defaults the base branch to main, writes the body via a temp file, and suggests labels.
+description: Open a GitHub pull request or submit a branch for review.
 ---
 
 # GitHub PR Creation Skill
