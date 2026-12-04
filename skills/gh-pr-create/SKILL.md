@@ -92,6 +92,8 @@ Keep it concise. No need for screenshots unless UI-heavy.
 
 ## Create the PR — CRITICAL: Use a Temp File for Body
 
+Once the user confirms the target branch, create the PR with the generated title and body without waiting for wording approval.
+
 **NEVER pass the PR body inline.** Backticks, quotes, and special characters can
 break shell parsing. Always write the body to a temp file first using split steps.
 
@@ -182,4 +184,3 @@ Only apply labels that exist in the repo. Use `--label` flag if labels are avail
 - **ALWAYS** write PR body in split terminal commands
 - **ALWAYS** push the branch before creating the PR
 - **NEVER** create a PR from `main` or `develop` directly
-- **ALWAYS** show the generated title and body to the user for approval before creating
