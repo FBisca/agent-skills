@@ -1,6 +1,6 @@
 ---
 name: gh-pr-create
-description: Creates GitHub Pull Requests safely using `gh` CLI. Use when user wants to create a PR, open a pull request, submit for review, or push and open PR. Handles branch detection, target branch confirmation, body generation via temp file (avoids shell escaping issues), and label suggestion.
+description: Creates GitHub Pull Requests safely using `gh` CLI. Use when user wants to create a PR, open a pull request, submit for review, or push and open PR. Defaults the base branch to main, writes the body via a temp file, and suggests labels.
 ---
 
 # GitHub PR Creation Skill
@@ -26,23 +26,9 @@ git status --short
 - If working tree is dirty, ask the user whether to commit first.
 - If on `main` or `develop`, STOP — you should be on a feature branch.
 
-## Target Branch — ALWAYS ASK
+## Target Branch
 
-**You MUST ask the user which branch to target.** Present the question like:
-
-> Creating PR from `<current-branch>`. Which base branch should I target?
-> - `main` (default for this repo)
-> - `develop`
-> - Other: ___
-
-Do NOT assume the target branch. Wait for the user's answer before proceeding.
-
-Common patterns (suggest but don't assume):
-| Branch pattern | Likely target |
-|---|---|
-| `feat/*`, `fix/*`, `refactor/*` | `main` or `develop` |
-| `hotfix/*` | `main` |
-| `release/*` | `main` |
+Use the base branch the user specifies, or `main` if none is specified. Proceed without confirmation. If the chosen base does not exist in the target repository, ask for a valid base.
 
 ## Gather Context
 
@@ -92,7 +78,7 @@ Keep it concise. No need for screenshots unless UI-heavy.
 
 ## Create the PR — CRITICAL: Use a Temp File for Body
 
-Once the user confirms the target branch, create the PR with the generated title and body without waiting for wording approval.
+Create the PR with the generated title and body without waiting for wording approval.
 
 **NEVER pass the PR body inline.** Backticks, quotes, and special characters can
 break shell parsing. Always write the body to a temp file first using split steps.
@@ -167,7 +153,7 @@ Only apply labels that exist in the repo. Use `--label` flag if labels are avail
 ## Complete Workflow Summary
 
 1. `gh auth status` — verify auth
-2. **Ask user for target branch** — never assume
+2. Resolve the target branch — user-specified or `main`
 3. `git log <target>..HEAD --oneline` — review commits
 4. `git push -u origin <branch>` — push if needed
 5. Create `BODY_FILE` and write body in split `printf` commands (no heredoc)
@@ -177,7 +163,6 @@ Only apply labels that exist in the repo. Use `--label` flag if labels are avail
 
 ## Rules
 
-- **ALWAYS** ask for the target branch before creating the PR
 - **NEVER** pass body content inline via `--body` flag
 - **ALWAYS** use `--body-file` with a temp file
 - **NEVER** use heredoc in chat terminals for PR body creation
