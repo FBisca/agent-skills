@@ -14,8 +14,9 @@ description: Implement an approved plan or its next ticket through agents, scena
 ## Launch
 
 1. Require an approved plan. For missing/unapproved plans, name the deficiency and direct the user to start-planning; sources (PRDs, issues, vault notes) need planning first. `<engine> plan check <plan>` diagnoses deficiencies.
-2. Run `<engine> launch <plan>`.
-3. Exit 2: relay the deficiency and stop; nothing started. Otherwise report the printed pane name, `orchestrate-<slug>`, and end the turn. Re-launching a live driver returns its name without duplicating it.
+2. **Risk check (Lead).** If a valid action could silently change the wrong target, lose data, or rewrite history, name what must stay true in the existing brief. Ask the user only if the intended behaviour is unclear. The implementer writes a test that can break that invariant and sees it fail before fixing it; the reviewer checks that the assertion would catch the break.
+3. Run `<engine> launch <plan>`.
+4. Exit 2: relay the deficiency and stop; nothing started. Otherwise report the printed pane name, `orchestrate-<slug>`, and end the turn. Re-launching a live driver returns its name without duplicating it.
 
 The Python driver handles dispatch, the ticket gate, review/fix rounds, CI, unblocking after user merges, and archive through agent-runtime. It never merges PRs. Answer its requests and complete person-owned tickets. Options: `<engine> run --help`.
 
@@ -95,6 +96,8 @@ Prefer JSON: `{"action": "…", "reason": "…", "answer": "…"}` (`answer` opt
 | `retry`, `retry one class up`, `fresh worker` | New attempt of same unit; escalation counts persist |
 | `answer` | Same worker resumes with `--answer`; ticket IDs are refused—say "your Paths" |
 | `mark blocked`, `skip` | Stops unit; dependents remain blocked |
+
+**Repeat finding (Lead).** If re-review finds the same invariant broken again, keep the same draft and give the implementer one `retry` brief: the shared cause, what must stay true, and the regression cases that prove it. Keep the existing red, review, and same-head CI gates.
 
 A scope-changing answer is a plan change: re-approve (above), then `retry` the unit.
 
