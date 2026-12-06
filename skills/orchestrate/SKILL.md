@@ -113,12 +113,9 @@ The plan is ACCEPTED when every agent ticket is COMPLETE; archive requires every
 
 The driver wakes you with **facts**: time passing on a unit, an agent's context filling, review rounds or requests piling up, a worker message held behind an open request. A fact asks for nothing. Judge whether the unit is **stuck**; a signal the work explains (a complex ticket running long, context filling on a large change) is expected: let it run.
 
-When a unit is stuck:
+When a unit is stuck, read the orchestration playbook and the repository's (`<engine> playbook brief <plan>` prints both paths), apply the unblock of the category that matches, and name that category in the decision's reason. No category matches → curate now (below).
 
-1. Run `<engine> playbook brief <plan> <unit>`, spawn a fresh worker (medium class) with its output as the task, and wait. Done when its report names a category and its unblock.
-2. Apply the unblock. A report that flags an orchestrator defect carries an issue draft: file it in agent-runtime on the user's yes.
-
-At finish, show the user each pending playbook rewrite as a diff; it replaces the live playbook only on their yes.
+**Curate** at finish, and mid-run when no category matches: run `<engine> playbook brief <plan>`, spawn a fresh worker (medium class) with its output as the task, and wait. Done when its report names a category for each stall. A report that flags an orchestrator defect carries an issue draft: file it in agent-runtime on the user's yes. Show the user each pending playbook rewrite as a diff; it replaces the live playbook only on their yes.
 
 ## Accept, resume
 
