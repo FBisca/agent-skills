@@ -111,16 +111,14 @@ The plan is ACCEPTED when every agent ticket is COMPLETE; archive requires every
 
 ## Unblock
 
-The driver states **facts** and decides nothing. A `fact` wake fires when a unit's machine time passes 30, 45, 60 and 90 minutes and every 30 after; when an agent's context passes 50, 75 or 100 percent, or compacts; and from a unit's third review round and its third request on. A `held` wake fires when a worker's message waits behind the unit's open request. `metrics.json` counts the facts you acted on.
+The driver wakes you with **facts**: time passing on a unit, an agent's context filling, review rounds or requests piling up, a worker message held behind an open request. A fact asks for nothing. Judge whether the unit is **stuck**; a signal the work explains (a complex ticket running long, context filling on a large change) is expected: let it run.
 
-On a fact, or a request you cannot answer from its text:
+When a unit is stuck:
 
-1. Read the unit's open request with its `held` messages, so one decision answers all of them.
-2. Run `<engine> playbook brief <plan> <unit>`, spawn a fresh worker (medium class) with its output as the task, and wait. Done when its report names a category and its unblock.
-3. Apply the unblock. An under-specified ticket goes back to planning: grill the user, amend the plan, re-approve, then `retry`; an answer carries only decisions the plan already holds.
-4. A report that flags an orchestrator **defect** carries an issue draft: show it to the user and file it in agent-runtime on their yes.
+1. Run `<engine> playbook brief <plan> <unit>`, spawn a fresh worker (medium class) with its output as the task, and wait. Done when its report names a category and its unblock.
+2. Apply the unblock. A report that flags an orchestrator defect carries an issue draft: file it in agent-runtime on the user's yes.
 
-At finish the summary names each pending playbook rewrite. Show the user its diff against the live playbook, and copy it over the live file only on their yes; a live playbook kept in git lands through that repository's usual commit or PR.
+At finish, show the user each pending playbook rewrite as a diff; it replaces the live playbook only on their yes.
 
 ## Accept, resume
 
