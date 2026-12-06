@@ -101,11 +101,6 @@ Prefer JSON: `{"action": "…", "reason": "…", "answer": "…"}` (`answer` opt
 
 A scope-changing answer is a plan change: re-approve (above), then `retry` the unit.
 
-- **Plan gap.** A reviewer's decision request about a behaviour the plan leaves undecided: get the user's call, amend the plan (re-approve), then decide; `retry` waits until the plan decides.
-- **Host refusal.** A worker BLOCKED because the host refused push, PR or install: push from the worker's checkout, open the draft PR, then `answer` with its URL.
-- **Designing inside decisions.** When an answer would design a new contract, endpoint or schema, or reach far outside the ticket's paths (sign: a third request on one unit asking for such things), it is a plan change: amend the plan with the user or split the ticket, re-approve, then `retry`.
-- **Main red again.** A second `main is red` request means main is still red after the last decision: fix main (or stop the check running there), then decide `retry`.
-
 Person-owned tickets show `needs you: <deliverable>` after blockers merge. Complete the work in its `repo`, when specified, then:
 
 ```
