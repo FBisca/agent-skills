@@ -32,7 +32,7 @@ The plan records scope and decisions; approval covers its bytes. Record user dec
 <engine> plan approve <plan> --reason "<why>"
 ```
 
-Keep the driver running: the edit drains dispatch until the re-approval; the next round adopts the new digest, dispatches new tickets, and resumes changed in-flight tickets with new packets. COMPLETE tickets and their scenarios are frozen; merged work needs a new ticket. The brief is not digested; a decision-only edit needs no re-approval.
+Keep the driver running: the edit drains dispatch until the re-approval; the next round adopts the new digest, dispatches new tickets, and hands each changed ticket its next packet: a ticket still building resumes on it; a handed-in ticket (in review, waiting for CI or for merge) takes an `amended` fix round, its PR back to draft. A changed scenario text, or its requirement's sentence, changes every ticket that satisfies it. COMPLETE tickets and their scenarios are frozen; merged work needs a new ticket. The brief is not digested; a decision-only edit needs no re-approval.
 
 The covers gate says a ticket's `paths` can hold no test → add the test location to its `paths`, re-approve, then decide `retry`.
 
