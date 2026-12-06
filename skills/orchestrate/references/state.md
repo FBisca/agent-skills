@@ -2,7 +2,7 @@
 
 `python3 <skill-dir>/scripts/orchestrate.py` requires Python 3.9+, macOS/Linux, and only stdlib. It forwards to [agent-runtime](https://github.com/FBisca/agent-runtime)'s `agent-orchestrator`. The helper does not call models, execute packet checks, or write native runtime files.
 
-The driver (`run`, started by `launch`) owns claims, bindings, checkpoints, and releases for workers/reviewers/deciders. These commands are for diagnosis or manual runs. Only edit a ledger when its driver is stopped. Report/gate schemas: engine `contracts.py`; checkpoint examples below show ledger shape.
+The driver (`run`, started by `launch`) owns claims, bindings, checkpoints, and releases for workers/reviewers. These commands are for diagnosis or manual runs. Only edit a ledger when its driver is stopped. Report/gate schemas: engine `contracts.py`; checkpoint examples below show ledger shape.
 
 For manual runs, choose one private, durable, writable ledger per plan outside product files, e.g. `~/.local/state/orchestrate/<slug>.json`, beside run directory `<slug>/`. Pass `--state` and record the absolute path in chat. Every participant shares it: separate ledgers cannot detect conflicts. Use temporary directories only for disposable runs. Codex workers need the run directory in their profile's `writable_roots`.
 

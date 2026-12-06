@@ -61,7 +61,7 @@ Model selection occurs at spawn (the cache boundary). Live workers keep their mo
 
 ## Escalation
 
-A **unit** retains its ID across build/fix attempts. The driver handles known gate failures for up to two fix rounds. A third failed gate, worker that blocks or exits without a report, or conflicting reports invokes a fresh large **decider**. It writes `decision.json` from the fixed `contracts.py` menu; the driver validates/applies it. After two decider calls, or any scope/product question, pause for the user (`needs you: …`, `attention.md`).
+A **unit** retains its ID across build/fix attempts. The driver handles known gate failures for up to two fix rounds. A third failed gate, a worker that blocks or exits without a report, or conflicting reports opens a request for the Lead, who answers with `decide`. A scope or product question goes to the user (`needs you: …`, `attention.md`).
 
 Answer through the skill's *Resolve pauses* menu (e.g. class up, re-plan, split). Legacy Markdown Status cells: `TO-DO` retries the same unit; `COMPLETE` records manual completion.
 

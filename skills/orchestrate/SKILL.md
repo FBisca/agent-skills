@@ -63,7 +63,7 @@ In Herdr, `orchestrate-<slug>` nests under the Lead's terminal, falling back to 
 | Artifact | Purpose |
 |---|---|
 | `attention.md` | Pending user questions/actions |
-| `metrics.json` | Written at stop: per-ticket route, review rounds, escalations, decider calls, usage; lead model turns = 0 |
+| `metrics.json` | Written at stop: per-ticket route, review rounds, escalations, usage, and facts sent vs acted on; lead model turns = 0 |
 
 ## Handoff contracts
 
@@ -108,6 +108,19 @@ Person-owned tickets show `needs you: <deliverable>` after blockers merge. Compl
 ```
 
 The plan is ACCEPTED when every agent ticket is COMPLETE; archive requires every ticket. A run with only person tickets remaining exits: after `complete`, `launch` again.
+
+## Unblock
+
+The driver states **facts** and decides nothing. A `fact` wake fires when a unit's machine time passes 30, 45, 60 and 90 minutes and every 30 after; when an agent's context passes 50, 75 or 100 percent, or compacts; and from a unit's third review round and its third request on. A `held` wake fires when a worker's message waits behind the unit's open request. `metrics.json` counts the facts you acted on.
+
+On a fact, or a request you cannot answer from its text:
+
+1. Read the unit's open request with its `held` messages, so one decision answers all of them.
+2. Run `<engine> playbook brief <plan> <unit>`, spawn a fresh worker (medium class) with its output as the task, and wait. Done when its report names a category and its unblock.
+3. Apply the unblock. An under-specified ticket goes back to planning: grill the user, amend the plan, re-approve, then `retry`; an answer carries only decisions the plan already holds.
+4. A report that flags an orchestrator **defect** carries an issue draft: show it to the user and file it in agent-runtime on their yes.
+
+At finish the summary names each pending playbook rewrite. Show the user its diff against the live playbook, and copy it over the live file only on their yes; a live playbook kept in git lands through that repository's usual commit or PR.
 
 ## Accept, resume
 
