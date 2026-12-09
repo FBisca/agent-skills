@@ -6,6 +6,8 @@ Each rule carries the nuance that keeps it from being applied as a blunt count. 
 
 - **One behaviour, one primary test.** Extend or parametrise the existing test instead of adding a near-copy.
   _Nuance:_ independent failure modes (authentication, concurrency, failure recovery, rollback, a race) each earn their own test, even on one feature.
+- **A test lives in its seam's suite.** Add it to the existing file or `describe` for the interface it tests.
+  _Nuance:_ a seam with no suite yet gets a new file, named for the seam, never for a plan, phase or ticket.
 - **Parametrise one contract** (`pytest.mark.parametrize`, `subTest`, `test.each`), with an id per case.
   _Nuance:_ a case that needs different setup, or asserts a different outcome, is a different test.
 - **Edge cases are distinct failure modes** that a requirement or a credible risk names: empty, one, many, the limit and one past it, malformed input, a failing dependency.
