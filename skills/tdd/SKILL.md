@@ -45,15 +45,17 @@ A higher level proves its boundary and leaves the cases to the level below: ten 
 
 ## Test admission
 
-Before you write a test, answer each of these in one line:
+Writing a test is cheap; keeping one costs every later run and every later change. Exploring is free: write **scratch** tests in the loop to probe an edge or pin down what the code does. Admission happens at commit: a test enters the suite only when it answers each of these in one line:
 
 1. Which observable behaviour or credible failure mode does it protect, tied to a requirement or a real risk? It asserts the behaviour, never a timing, size or count threshold unless that number is the requirement.
 2. Is it already covered: the same guarantee at the same boundary? Search the existing tests by the function, the error text and the requirement's title tag.
 3. Can an existing test be extended or parametrised instead?
 4. Is this the cheapest reliable level?
-5. Would it fail on a regression someone could plausibly ship?
+5. Which **mutant** does it kill that no existing test kills? A mutant is a one-line production change someone could plausibly ship: a flipped boundary, a dropped filter, a wrong status. With it applied, this test goes red and the tests beside it stay green. For new behaviour, the code before your change is the mutant; for a test that extends existing behaviour, apply one by hand, run, and revert.
 
-Admit the test only when all five hold; otherwise extend an existing test, or write none. When you report, name for each new test the behaviour it protects and why its level is the cheapest, and keep its red: the failing output from before the fix, naming the test and its assertion failure (a plan ticket's report carries it under `red`).
+Admit the test only when all five hold; otherwise extend an existing test, or write none. Scratch tests that fail admission are deleted before the commit.
+
+When you report, name for each new test the behaviour it protects, its mutant, and why its level is the cheapest, and keep its red: the failing output from before the fix or under the mutant, naming the test and its assertion failure (a plan ticket's report carries it under `red`). State the change's test **delta**: cases added and removed, new fixtures, and runtime added when it exceeds a second.
 
 Before admitting a borderline test, writing one that needs expensive setup or a wait, or deleting, merging or moving any test, read [rules.md](rules.md): the admission and cost rules, each with its nuance.
 
@@ -66,7 +68,7 @@ Before admitting a borderline test, writing one that needs expensive setup or a 
 
 ## Rules of the loop
 
-- **Red before green.** Make a test go red first (a new admitted test, or an existing one extended), then write only enough code to pass it. Don't anticipate future tests or add speculative features.
+- **Red before green.** Make a test go red first (a new test, or an existing one extended), then write only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **Red is an assertion failure, by name.** A test file that fails to import or compile (the module isn't written yet, generated code isn't built) prints no test name and proves nothing. First write the smallest skeleton that compiles: the new signatures, returning an empty or neutral value. Then run the test and keep the output where it fails by name on its assertion.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
