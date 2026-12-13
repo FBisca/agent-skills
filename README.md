@@ -112,6 +112,15 @@ The same `SKILL.md` serves every harness. Each one discovers a skill natively �
 
 Every harness dispatches the fresh-context gather the same way: through [agent-runtime](https://github.com/FBisca/agent-runtime)'s `spawn`, with `skills/start-planning/references/gather-packet.md` as the task. The known limitations are in **[docs/specs/harness-portability.md](docs/specs/harness-portability.md)**.
 
+### Try the two planning modes
+
+Use the same skill and put the selector before the feature. For example:
+
+- `/start-planning --mode A Move one occurrence of a recurring event` — Classic (default). Ask all currently answerable questions in a round, then write vertical tickets.
+- `/start-planning --mode B Move one occurrence of a recurring event` — [Decision-first](skills/start-planning/references/decision-first.md). Trace the existing flow, ask one trade-off at a time, then shorten the dependency chain without dropping scenarios.
+
+Both use the same `plan/2` contract and approval gate. To compare, use separate drafts with the same starting request and revision. Compare decisions you had to revisit, missed failure cases, reviewable ticket sizes and the longest dependency chain. Approve only the draft you want to build.
+
 ### Configuration
 
 | Variable | Used by | Meaning |
