@@ -21,6 +21,15 @@ A **fresh agent** is one `spawn` of the agent-runtime MCP server (`kind: worker`
 
 To **ask** is to put a decision to the user through the harness's interactive question tool, one option per answer, the recommended one first; without such a tool, as a numbered list.
 
+## Choose one planning mode
+
+Read a leading `--mode A` or `--mode B` (case-insensitive) from the request, not from its sources. Strip it before gathering. With no selector, continue the current plan’s mode; a new plan defaults to **A**. For a missing, unknown or conflicting mode value, ask which mode before doing work. Run one mode, not both.
+
+- **A · Classic** — follow steps 0–8 unchanged.
+- **B · Decision-first** — read [the decision-first playbook](references/decision-first.md) before step 0. Apply its changes at the numbered steps below, including **one question per grill round** instead of the whole frontier. Keep the same lane, contract, checks and approval.
+
+The selector is for this skill only. Keep it out of `plan.yaml`, engine commands and the feature’s requirements.
+
 ## 0. Lane
 
 Pick the lane from [routing](../orchestrate/references/routing.md#lane). Direct builds it in this session and stops here.
