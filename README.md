@@ -46,6 +46,7 @@ Own = written for this repo. Derivative = modified from an upstream, with attrib
 | [`git-commit`](skills/git-commit) | Conventional Commits with project conventions | Own |
 | [`handoff`](skills/handoff) | Compacts a conversation into a handoff document for another agent | Derivative (Matt Pocock, MIT) |
 | [`tdd`](skills/tdd) | Test-first red → green loop, with an admission rule so each test earns its place at the cheapest level | Derivative (Matt Pocock, MIT) |
+| [`teach-me`](skills/teach-me) | Teaches a topic through small lessons, one per turn, from the real source; loads only when invoked | Own |
 | [`zoom-out`](skills/zoom-out) | Asks for broader context on unfamiliar code | Upstream copy (Matt Pocock, MIT) |
 | [`fix-root-causes`](skills/fix-root-causes) | Traces each symptom to the first place the system went wrong and fixes it there; loads only when invoked | Own |
 | [`in-your-own-words`](skills/in-your-own-words) | Restates the user's goals and problem in the agent's own words; loads only when invoked | Upstream copy (Lauren Tan / Cursor plugins, MIT) |
@@ -70,6 +71,7 @@ These skills ship no `scripts/` folder: their behaviour is instructions for an a
 - `score-agent`
 - `score-steering`
 - `tdd`
+- `teach-me`
 - `zoom-out`
 
 ## Install
