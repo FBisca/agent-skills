@@ -80,6 +80,20 @@ Agent-to-driver handoffs are versioned JSON, code-validated. Missing/invalid fil
 | `<run>/<task>/decision.<n>.json` | Lead through `decide` |
 | `<run>/attention.md`, `<run>/deferred.md`, `<run>/metrics.json` | Driver: human-facing artifacts |
 
+## Send a note
+
+Guidance for a ticket its worker is still building goes out at once, as a **note**:
+
+```
+<engine> message <plan> <ticket> "<text>"
+```
+
+The driver puts it in the worker's inbox within about a minute. A hand-in with no sign that the worker read the note goes back once with it, as no fix round. `events.jsonl` shows `note-sent` and `note-returned`.
+
+- A note guides work inside the approved contract; a scope change is a re-approval (above).
+- An answer that names an open request: settle that request with `decide` too.
+- A refusal names its way out. Work already handed in takes guidance through its next request or fix round.
+
 ## Resolve pauses
 
 Scope/product questions, unresolved failures, and idle workers pause a unit. Its request names the unit, reason, and menu (`action`, `summary`, `inputs`, each input marked required or optional).
