@@ -94,6 +94,22 @@ The driver puts it in the worker's inbox within about a minute. A hand-in with n
 - An answer that names an open request: settle that request with `decide` too.
 - A refusal names its way out. Work already handed in takes guidance through its next request or fix round.
 
+## Answer a permission request
+
+An implementer's shell command that the permission hook neither allows nor refuses waits for you, up to ten minutes; then the prompt falls to the person at the worker's terminal. The request's `permission` holds the exact `command`, the `worker`, its `worktree`, `why` the hook left it, and the `decide` line that answers it, naming the prompt with `--prompt <id>`.
+
+Read the command, then run that `decide` line with one action:
+
+- `allow once`: its effect stays in the ticket's worktree, branch or temporary folder. The same command asks again next time.
+- `refuse`: give the reason as a way the worker can act on: the step on its own, a plain path, another tool.
+
+Hand the request to the user and answer nothing when:
+
+- the command touches production data: a production database, bucket, service or deploy, or credentials for one;
+- the request offers no `allow once` (a force push the hook did not allow, a path outside the ticket's folders): a person answers in the worker's terminal.
+
+An answer refused because the prompt is gone needs nothing more.
+
 ## Resolve pauses
 
 Scope/product questions, unresolved failures, and idle workers pause a unit. Its request names the unit, reason, and menu (`action`, `summary`, `inputs`, each input marked required or optional).
