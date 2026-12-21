@@ -19,7 +19,7 @@ the area.
 
 ## Allowed paths
 
-The repo-relative paths and directories the gatherer may read. Nothing else.
+The repo-relative paths and directories the gatherer may read, including the relevant test suites and shared fixtures. Nothing else.
 
 - <path or directory/>
 
@@ -28,7 +28,10 @@ The repo-relative paths and directories the gatherer may read. Nothing else.
 1. Which decisions do the sources settle, and which do they leave open or contradict?
 2. Which existing code does the feature touch, and where are its seams: the CLI, HTTP, tool and
    public entry points, and the test fixtures a test can drive it from?
-3. Which decisions depend on real data? For each: the count, and the edge cases (empty set,
+3. At each affected seam, which tests already assert the outcome? Check related cases across files and
+   layers. In `findings`, cite the test and assertion, flag expectations the request changes and name any
+   plausible failure the assertions miss. If the search is incomplete, say what remains unknown.
+4. Which decisions depend on real data? For each: the count, and the edge cases (empty set,
    conflict, departed or archived owner).
 
 ## Rules for the gatherer

@@ -13,7 +13,7 @@ description: Plan one feature spec-driven, from its sources to the requirement c
 - `plan.yaml`, the **contract** (`plan/2`, from [the skeleton](references/plan-yaml.md)): the requirement changes with their scenarios, and the tickets. `plan check` is its authority; `plan approve` digests it.
 - `brief.md`, the **brief** (from [the template](references/brief.md)): the review document the user reads and comments on, with a Reference for the worker. It cites the contract's IDs, never copies its text, and is not digested.
 
-The **spec** (one capability per file) is what the system does today; the archive applies the plan's changes to it. **The implementation brings the evidence:** the ticket that satisfies a scenario writes its tests, tagged with the requirement's title, and maps them in its report's `covers`. The plan holds no tests.
+The **spec** (one capability per file) is what the system does today; the archive applies the plan's changes to it. **The implementation brings the evidence:** the ticket maps each scenario in its report's `covers` to the tests that prove it, tagged with the requirement's title. One test can prove several scenarios. The plan holds no tests.
 
 `<engine>` is `python3 <skill-dir>/../orchestrate/scripts/orchestrate.py`. `<deps> <name>` is `python3 <skill-dir>/scripts/check_deps.py <name>`: it prints `FOUND <name>: <path>`, or exits non-zero naming the install command.
 
@@ -46,11 +46,11 @@ Done when the plans dir and the archive mode are known.
 
 A PRD is not a gate. A product call no source settles (who it is for, whether to build it) → suggest `/to-spec`, and keep planning unless the user writes one.
 
-Spawn a fresh agent (medium class) with [the gather packet](references/gather-packet.md) as its task. It returns the sources with their links, the decisions they settle, the code the feature touches with its seams (CLI, HTTP, tool and public entry points; the test fixtures that drive them), and read-only counts and edge cases when a decision depends on real data.
+Spawn a fresh agent (medium class) with [the gather packet](references/gather-packet.md) as its task. It returns the sources with their links, the decisions they settle, the code the feature touches with its seams (CLI, HTTP, tool and public entry points; the test fixtures that drive them), the protection existing tests provide at those seams, and read-only counts and edge cases when a decision depends on real data.
 
 Its answer is the only evidence: fill no gap from your memory of the conversation. When the gather fails, stop.
 
-Done when the gatherer has returned its sources, its settled decisions and the seams, and is stopped.
+Done when the gatherer has returned its sources, its settled decisions, the seams and what their tests prove or leave uncertain, and is stopped.
 
 ## 3. Decide
 
@@ -86,7 +86,7 @@ Done when every behaviour the plan changes sits under a requirement and every `t
 
 ## 5. Slice into tickets
 
-Each ticket is a **tracer bullet**: one narrow path through every layer it needs, one PR under ~800 hand-written lines, writing the tests for the scenarios it satisfies.
+Each ticket is a **tracer bullet**: one narrow path through every layer it needs, one PR under ~800 hand-written lines, providing red-first evidence for the scenarios it satisfies.
 
 - **`satisfies`**: the scenario IDs it makes true. Every scenario sits in some ticket.
 - **`blocked_by`**: the tickets that merge first. A blocked ticket branches from main after they merge; stacked branches break under squash merge.

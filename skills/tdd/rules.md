@@ -15,10 +15,18 @@ Each rule carries the nuance that keeps it from being applied as a blunt count. 
 - **An observed failure earns a regression test,** even when it resembles an existing one: it pins a path that already broke.
 - **Tests follow the contract.** When a contract changes, update or delete the tests of the old one in the same change.
   _Nuance:_ a deleted duplicate's requirement tag moves to the test that keeps its guarantee; name that test.
-- **Fault detection is the measure**, not test count or coverage percentage: a test's worth is the mutants it kills that the rest of the suite misses.
-  _Nuance:_ required safety, security and contract coverage stays even when slow. Make it cheaper with the cost rules; deleting, weakening or reclassifying a useful test only to speed up the run is not an improvement.
-- **Proportionality.** A one-line fix adds or extends one case.
-  _Nuance:_ re-running tests in the loop is not proliferation; count cases, not runs.
+- **Fault detection is the measure**, not test count or coverage percentage. If two cases catch a missing filter, check whether one also catches a wrong boundary.
+  _Nuance:_ keep required safety, security and contract checks. Never weaken, delete or reclassify a useful test just to speed up the run.
+- **Proportionality.** Match the cases you keep to the risk and gaps in protection. A one-line fix may expose several independent failures; a large refactor may need no new permanent tests.
+  _Nuance:_ count the cases you retain, not the ones you explore or how often you run them.
+
+## When a mutation can settle the decision
+
+If a borderline addition or proposed consolidation hinges on which tests catch a particular defect, check it directly:
+
+1. Introduce a plausible defect: flip a boundary, drop a filter or return the wrong status.
+2. Run the relevant baseline and candidates against that same defect. Record which assertions fail. Revert only the mutation, even if a run fails.
+3. Compare the failures. A candidate that alone catches the defect adds protection. If only the original catches it, the replacement loses protection. Matching failures show overlap, not equivalence.
 
 ## Cost
 

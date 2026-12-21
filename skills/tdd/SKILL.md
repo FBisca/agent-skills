@@ -5,7 +5,7 @@ description: Test-driven development. Use when the user wants to build features 
 
 # Test-Driven Development
 
-TDD is the red → green loop, and it asks for **evidence** of behaviour, not a new test per change: the most regression protection for the least test code, maintenance and run time. Every section applies on every cycle: consult them before and during the loop, not after.
+TDD is the red → green loop, and it asks for **evidence** of behaviour, not a new test per change: the most regression protection for the least test code, maintenance and run time. Agree on the seam and check existing assertions before the first red. Decide which tests to keep before committing.
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
 
@@ -45,19 +45,27 @@ A higher level proves its boundary and leaves the cases to the level below: ten 
 
 ## Test admission
 
-Writing a test is cheap; keeping one costs every later run and every later change. Exploring is free: write **scratch** tests in the loop to probe an edge or pin down what the code does. Admission happens at commit: a test enters the suite only when it answers each of these in one line:
+Writing a test is cheap. Every test you keep costs time to run and maintain. Explore freely with **scratch tests**.
 
-1. Which observable behaviour or credible failure mode does it protect, tied to a requirement or a real risk? It asserts the behaviour, never a timing, size or count threshold unless that number is the requirement.
-2. Is it already covered: the same guarantee at the same boundary? Search the existing tests by the function, the error text and the requirement's title tag.
-3. Can an existing test be extended or parametrised instead?
-4. Is this the cheapest reliable level?
-5. Which **mutant** does it kill that no existing test kills? A mutant is a one-line production change someone could plausibly ship: a flipped boundary, a dropped filter, a wrong status. With it applied, this test goes red and the tests beside it stay green. For new behaviour, the code before your change is the mutant; for a test that extends existing behaviour, apply one by hand, run, and revert.
+### Before writing a case
 
-Admit the test only when all five hold; otherwise extend an existing test, or write none. Scratch tests that fail admission are deleted before the commit.
+1. **Name the guarantee.** What must a caller observe, at which seam, and what requirement or credible risk calls for it? Derive thresholds from the contract or a behavioural invariant, not the current output.
+2. **Find the baseline.** Search by requirement title, function and error text across files, parameter cases and testing levels. Identify which assertions still apply and what they miss. Strengthen or parametrise an existing test where possible. Give independent failures separate cases.
 
-When you report, name for each new test the behaviour it protects, its mutant, and why its level is the cheapest, and keep its red: the failing output from before the fix or under the mutant, naming the test and its assertion failure (a plan ticket's report carries it under `red`). State the change's test **delta**: cases added and removed, new fixtures, and runtime added when it exceeds a second.
+Before adding expensive setup or a wait, read the [cost rules](rules.md#cost).
 
-Before admitting a borderline test, writing one that needs expensive setup or a wait, or deleting, merging or moving any test, read [rules.md](rules.md): the admission and cost rules, each with its nuance.
+### Before committing
+
+Compare related cases against the baseline and each other, including changed assertions and removals. For each candidate, ask: **What plausible defect would this case catch that the other retained cases would miss?** That's its regression witness. **Red proves sensitivity, not uniqueness.** Eight cases can all go red on the same missing check.
+
+For a borderline addition or before merging, moving, replacing or deleting tests, read the [admission rules](rules.md), including when to try a temporary mutation.
+
+- **Admit selectively.** Keep a new case only when it adds protection the retained suite lacks or fulfils an independently required assurance obligation. Preserve distinct contracts, required boundaries, mandatory checks and historical regressions even when they catch the same defect. Remove leftover scratch tests.
+- **Retire conservatively.** Before dropping or replacing an assertion, name the test and assertion that will still prove each valid guarantee. Preserve its requirement tags. If you can't, keep the original and report the gap. Similar coverage or the lack of a witness alone never proves redundancy.
+
+### Hand-in
+
+Report one line per changed group (a ticket's `notes`): what the nearest tests miss or the replacement preserves, the defect or obligation, and the cost at that seam. Include cases added and removed, new fixtures and waits. Label inferred failures and estimated costs; say when cost is unmeasured.
 
 ## Anti-patterns
 
@@ -70,5 +78,6 @@ Before admitting a borderline test, writing one that needs expensive setup or a 
 
 - **Red before green.** Make a test go red first (a new test, or an existing one extended), then write only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **Red is an assertion failure, by name.** A test file that fails to import or compile (the module isn't written yet, generated code isn't built) prints no test name and proves nothing. First write the smallest skeleton that compiles: the new signatures, returning an empty or neutral value. Then run the test and keep the output where it fails by name on its assertion.
+- **Plan tickets.** Capture the named assertion failure for each scenario in `red` and map its test in `covers`. One test can prove several scenarios when the output demonstrates each failure. If the behaviour already holds at the base, temporarily break it, capture the failing assertion as `mutation red` and revert the mutation. Admission notes never substitute for red.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.

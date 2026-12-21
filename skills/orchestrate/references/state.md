@@ -49,7 +49,7 @@ Dependencies cover this ledger only. Verify prerequisite code in the consumer ch
 
 ## Checkpoint or complete
 
-The worker writes its result as `<run>/<task>/report.json`; the driver validates it with `contracts.py` and records it in this shape:
+A drive worker hands its report JSON to agent-runtime through `report`; the reviewer sees its `notes` alongside the evidence. For a manual `checkpoint`, supply a file in this shape:
 
 ```json
 {
