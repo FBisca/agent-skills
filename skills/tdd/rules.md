@@ -15,10 +15,8 @@ Each rule carries the nuance that keeps it from being applied as a blunt count. 
 - **An observed failure earns a regression test,** even when it resembles an existing one: it pins a path that already broke.
 - **Tests follow the contract.** When a contract changes, update or delete the tests of the old one in the same change.
   _Nuance:_ a deleted duplicate's requirement tag moves to the test that keeps its guarantee; name that test.
-- **Fault detection is the measure**, not test count or coverage percentage: a test's worth is the mutants it kills that the rest of the suite misses.
+- **Compare retained cases**, not just each candidate against the original suite. Two cases might both catch a missing filter; look for what the second catches that the first misses, such as a wrong boundary.
   _Nuance:_ required safety, security and contract coverage stays even when slow. Make it cheaper with the cost rules; deleting, weakening or reclassifying a useful test only to speed up the run is not an improvement.
-- **Proportionality.** A one-line fix adds or extends one case.
-  _Nuance:_ re-running tests in the loop is not proliferation; count cases, not runs.
 
 ## Cost
 

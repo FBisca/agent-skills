@@ -22,7 +22,11 @@ The Python driver handles dispatch, the ticket gate, review/fix rounds, CI, unbl
 
 ## The ticket gate
 
-An implementation provides its evidence. Each scenario the ticket satisfies needs a covering test the ticket changed, tagged with its requirement's title and mapped in its report's `covers` (`S<n>` → `path::test_name`), and seen red first: the report's `red` (`S<n>` → the failing output from before the fix, naming the node) proves it. CI green on the same head proves the tests pass. The gate, `verify`, checks integrity (the ticket leaves its plan folder untouched), covers (every satisfied scenario maps to test nodes that exist and changed in the ticket) and red (every satisfied scenario has an excerpt naming one of its nodes); the reviewer judges whether each excerpt is a genuine assertion failure. Say the same when you answer a worker: the tests it writes, seen red, are the ticket's only evidence.
+Each satisfied scenario needs a tagged test and a named assertion failure. Prefer extending a test; one test may cover several scenarios when the evidence proves each. In the report, map each scenario in `covers` (`S<n>` → list of `path::test_name`) and copy its failing output into `red`. For behaviour already true at the base, capture the assertion failure under a temporary mutation, revert it and label the excerpt `mutation red`.
+
+`verify` checks plan integrity and requires at least one node per scenario whose file exists and changed in the ticket and whose name appears in its red excerpt. CI must be green on the same head. The reviewer checks that the assertion proves the outcome.
+
+For related test changes, the worker's `notes` explain the protection and cost. The reviewer checks the assertions against the retained suite. Duplication or cost alone is advisory; losing required protection blocks merge. Notes never replace evidence.
 
 ## Change the plan: re-approve
 
@@ -67,14 +71,13 @@ In Herdr, `orchestrate-<slug>` nests under the Lead's terminal, falling back to 
 
 ## Handoff contracts
 
-Agent-to-driver handoffs are versioned JSON, code-validated. Missing/invalid files count as no report; Markdown and one-line `report` text (wake only) are not parsed. Schemas/fields live solely in the engine's `contracts.py`.
+Workers and reviewers hand in JSON as the text of their agent-runtime `report` calls. The driver validates it on receipt against `contracts.py`. The review brief carries the accepted worker report, including `notes`.
 
 | File | Writer |
 |---|---|
 | `<run>/contract.md` | Driver: shared rules |
 | `<run>/<task>/task.md` | Driver: worker packet |
-| `<run>/<task>/report.json` | Worker |
-| `<run>/<task>/review.json` | Reviewer |
+| `<run>/events.jsonl` | Driver: accepted reports and review verdicts |
 | `<run>/<task>/findings.json` | Driver: fix round |
 | `<run>/<task>/request.<n>.json` | Driver |
 | `<run>/<task>/decision.<n>.json` | Lead through `decide` |

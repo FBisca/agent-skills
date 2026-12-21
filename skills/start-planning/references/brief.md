@@ -47,7 +47,9 @@ Lane: <cell>, <why>.
      **D<n> <the choice, in a few words>.** Rejected: <the alternative>. Why: <one sentence>. Source: <who or where>. -->
 
 ## Code touched
-<!-- The code areas and seams the gather named, and the plan's `spec` file: new or modified. -->
+<!-- The code areas and seams the gather named, and the plan's `spec` file: new or modified.
+     Beside each affected seam, cite the existing assertions worth keeping or changing and any gap or uncertainty.
+     These are leads for the worker to check, not a prescribed test list. -->
 
 ## Interfaces
 <!-- Shapes the worker needs and a reviewer rarely does: file formats, tool inputs and outputs, flags. Tables fit here. -->

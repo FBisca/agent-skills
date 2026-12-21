@@ -54,6 +54,6 @@ tickets:
 - `paths`: literal, repo-relative, no globs, no `..`, not absolute; a directory ends `/`. An agent ticket's `paths` hold a test file or directory. They are a starting map and the conflict map between tickets, not a fence: a worker may edit any other file the change needs.
 - A discarding plan needs no `spec`.
 - An agent ticket carries `size` and `difficulty`; `repo` is only for a person's ticket.
-- A scenario is `id`, `when`, `then` and an optional `name`: the tests the implementing ticket writes are its evidence. `then` states observable behaviour; a timing, size or count threshold appears only when that number is the product requirement.
+- A scenario is `id`, `when`, `then` and an optional `name`: the implementing ticket supplies its evidence; scenarios may share a test. `then` states observable behaviour; a timing, size or count threshold appears only when that number is the product requirement.
 
 On archive the engine applies the changes to the spec: it appends each added requirement, replaces each modified one whole and deletes each removed one.

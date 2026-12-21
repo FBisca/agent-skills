@@ -45,17 +45,15 @@ A higher level proves its boundary and leaves the cases to the level below: ten 
 
 ## Test admission
 
-Writing a test is cheap; keeping one costs every later run and every later change. Exploring is free: write **scratch** tests in the loop to probe an edge or pin down what the code does. Admission happens at commit: a test enters the suite only when it answers each of these in one line:
+Use **scratch tests** to explore. Before committing, judge related cases together, including changed assertions and removals.
 
-1. Which observable behaviour or credible failure mode does it protect, tied to a requirement or a real risk? It asserts the behaviour, never a timing, size or count threshold unless that number is the requirement.
-2. Is it already covered: the same guarantee at the same boundary? Search the existing tests by the function, the error text and the requirement's title tag.
-3. Can an existing test be extended or parametrised instead?
-4. Is this the cheapest reliable level?
-5. Which **mutant** does it kill that no existing test kills? A mutant is a one-line production change someone could plausibly ship: a flipped boundary, a dropped filter, a wrong status. With it applied, this test goes red and the tests beside it stay green. For new behaviour, the code before your change is the mutant; for a test that extends existing behaviour, apply one by hand, run, and revert.
+1. **Start from the contract.** Name the observable guarantee and the seam. Assert a time, size or count only when the contract requires it. Search by requirement title, function and error text across files, parameter cases and testing levels. Compare assertions, keeping only expectations still valid under the new contract.
+2. **Challenge the group.** What plausible mistake would pass the other retained cases but fail this one? A pre-fix failure shows sensitivity, not uniqueness: eight examples may all catch the same missing check. Preserve distinct guarantees, required boundaries, mandatory checks and historical regressions even when they catch the same defect. Similar coverage or a missing witness alone never proves redundancy.
+3. **Keep the cheapest reliable evidence.** Prefer strengthening or parameterising an existing test to adding a near-copy. Add a separate case for an independent failure. Before merging, replacing or deleting a test, name the retained assertion for each still-valid guarantee and preserve its tags. If unsure, keep the protection and report the uncertainty. Remove scratch tests before committing.
 
-Admit the test only when all five hold; otherwise extend an existing test, or write none. Scratch tests that fail admission are deleted before the commit.
+Report one short line per changed group (a ticket's `notes`): what the nearest tests miss or the replacement preserves, the defect or obligation that justifies it, and the cost of the chosen seam. Include the case delta and new fixtures or waits. Distinguish observed failures from inferred ones and measured costs from estimates; say when unmeasured.
 
-When you report, name for each new test the behaviour it protects, its mutant, and why its level is the cheapest, and keep its red: the failing output from before the fix or under the mutant, naming the test and its assertion failure (a plan ticket's report carries it under `red`). State the change's test **delta**: cases added and removed, new fixtures, and runtime added when it exceeds a second.
+Keep the named assertion failure for each scenario. One test can prove several when the failing output demonstrates each. For a plan ticket, supply `covers` and `red` for each scenario. If the behaviour already holds at the base, temporarily break it, capture the failing assertion as `mutation red` and revert the mutation. Admission reasoning never substitutes for red.
 
 Before admitting a borderline test, writing one that needs expensive setup or a wait, or deleting, merging or moving any test, read [rules.md](rules.md): the admission and cost rules, each with its nuance.
 
