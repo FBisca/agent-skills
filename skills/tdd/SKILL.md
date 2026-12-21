@@ -5,7 +5,7 @@ description: Test-driven development. Use when the user wants to build features 
 
 # Test-Driven Development
 
-TDD is the red → green loop, and it asks for **evidence** of behaviour, not a new test per change: the most regression protection for the least test code, maintenance and run time. Every section applies on every cycle: consult them before and during the loop, not after.
+TDD is the red → green loop, and it asks for **evidence** of behaviour, not a new test per change: the most regression protection for the least test code, maintenance and run time. Agree on the seam and check existing assertions before the first red. Decide which tests to keep before committing.
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
 
@@ -45,18 +45,27 @@ A higher level proves its boundary and leaves the cases to the level below: ten 
 
 ## Test admission
 
-Writing a test is cheap; keeping one costs every later run and every later change. Explore freely with **scratch tests**. Admission happens at commit: judge related candidates against the existing suite and each other, including changed assertions and removals.
+Writing a test is cheap. Every test you keep costs time to run and maintain. Explore freely with **scratch tests**.
 
-1. **Start from the contract.** Name the observable guarantee or failure mode, the requirement or credible risk behind it, and the seam that exposes it. Assert observable behaviour, not incidental measurements. A threshold must follow from a requirement or a behavioural invariant, not from whatever the current implementation happens to produce. Search by requirement title, function and error text across files, parameter cases and testing levels. Compare assertions, keeping only expectations still valid under the new contract.
-2. **Challenge the group.** Look for a **regression witness**: a plausible mistake that passes the other retained cases but fails this one. A pre-fix failure shows sensitivity, not uniqueness: eight examples may all catch the same missing check. Preserve distinct guarantees, required boundaries, mandatory checks and historical regressions even when they catch the same defect. Similar coverage or a missing witness alone never proves redundancy.
-3. **Admit selectively.** Keep a new case only when its additional protection or mandatory obligation is clear. Prefer strengthening or parameterising an existing test to adding a near-copy. Add a separate case for an independent failure. Remove scratch tests before committing.
-4. **Retire conservatively.** Before merging, replacing or deleting a test, name the retained assertion for each still-valid guarantee and preserve its tags. If preservation is uncertain, keep the original and report the gap.
+### Before writing a case
 
-Report one short line per changed group (a ticket's `notes`): what the nearest tests miss or the replacement preserves, the defect or obligation that justifies it, and the cost of the chosen seam. Include the case delta and new fixtures or waits. Distinguish observed failures from inferred ones and measured costs from estimates; say when unmeasured.
+1. **Name the guarantee.** What must a caller observe, at which seam, and what requirement or credible risk calls for it? Derive thresholds from the contract or a behavioural invariant, not the current output.
+2. **Find the baseline.** Search by requirement title, function and error text across files, parameter cases and testing levels. Identify which assertions still apply and what they miss. Strengthen or parametrise an existing test where possible. Give independent failures separate cases.
 
-Keep the named assertion failure for each scenario. One test can prove several when the failing output demonstrates each. For a plan ticket, supply `covers` and `red` for each scenario. If the behaviour already holds at the base, temporarily break it, capture the failing assertion as `mutation red` and revert the mutation. Admission reasoning never substitutes for red.
+Before adding expensive setup or a wait, read the [cost rules](rules.md#cost).
 
-Before admitting a borderline test, writing one that needs expensive setup or a wait, or deleting, merging or moving any test, read [rules.md](rules.md): the admission and cost rules, each with its nuance.
+### Before committing
+
+Compare related cases against the baseline and each other, including changed assertions and removals. For each candidate, ask: **What plausible defect would this case catch that the other retained cases would miss?** That's its regression witness. Eight cases can all go red on the same missing check.
+
+For a borderline addition or before merging, moving, replacing or deleting tests, read the [admission rules](rules.md), including when to try a temporary mutation.
+
+- **Admit selectively.** Keep a new case only if you can name the protection it adds or the obligation it must satisfy. Preserve distinct contracts, required boundaries, mandatory checks and historical regressions even when they catch the same defect. Remove leftover scratch tests.
+- **Retire conservatively.** Before dropping or replacing an assertion, name the test and assertion that will still prove each valid guarantee. Preserve its requirement tags. If you can't, keep the original and report the gap. Similar coverage or the lack of a witness alone never proves redundancy.
+
+### Hand-in
+
+Report one line per changed group (a ticket's `notes`): what the nearest tests miss or the replacement preserves, the defect or obligation, and the cost at that seam. Include cases added and removed, new fixtures and waits. Label inferred failures and estimated costs; say when cost is unmeasured.
 
 ## Anti-patterns
 
@@ -69,5 +78,6 @@ Before admitting a borderline test, writing one that needs expensive setup or a 
 
 - **Red before green.** Make a test go red first (a new test, or an existing one extended), then write only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **Red is an assertion failure, by name.** A test file that fails to import or compile (the module isn't written yet, generated code isn't built) prints no test name and proves nothing. First write the smallest skeleton that compiles: the new signatures, returning an empty or neutral value. Then run the test and keep the output where it fails by name on its assertion.
+- **Plan tickets.** Capture the named assertion failure for each scenario in `red` and map its test in `covers`. One test can prove several scenarios when the output demonstrates each failure. If the behaviour already holds at the base, temporarily break it, capture the failing assertion as `mutation red` and revert the mutation. Admission notes never substitute for red.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
