@@ -56,11 +56,11 @@ Before adding expensive setup or a wait, read the [cost rules](rules.md#cost).
 
 ### Before committing
 
-Compare related cases against the baseline and each other, including changed assertions and removals. For each candidate, ask: **What plausible defect would this case catch that the other retained cases would miss?** That's its regression witness. Eight cases can all go red on the same missing check.
+Compare related cases against the baseline and each other, including changed assertions and removals. For each candidate, ask: **What plausible defect would this case catch that the other retained cases would miss?** That's its regression witness. **Red proves sensitivity, not uniqueness.** Eight cases can all go red on the same missing check.
 
 For a borderline addition or before merging, moving, replacing or deleting tests, read the [admission rules](rules.md), including when to try a temporary mutation.
 
-- **Admit selectively.** Keep a new case only if you can name the protection it adds or the obligation it must satisfy. Preserve distinct contracts, required boundaries, mandatory checks and historical regressions even when they catch the same defect. Remove leftover scratch tests.
+- **Admit selectively.** Keep a new case only when it adds protection the retained suite lacks or fulfils an independently required assurance obligation. Preserve distinct contracts, required boundaries, mandatory checks and historical regressions even when they catch the same defect. Remove leftover scratch tests.
 - **Retire conservatively.** Before dropping or replacing an assertion, name the test and assertion that will still prove each valid guarantee. Preserve its requirement tags. If you can't, keep the original and report the gap. Similar coverage or the lack of a witness alone never proves redundancy.
 
 ### Hand-in
